@@ -247,3 +247,11 @@ C:\Users\fiora\Documents\LojaApi\obj\Debug\net10.0\refint\LojaApi.dll
 C:\Users\fiora\Documents\LojaApi\obj\Debug\net10.0\LojaApi.pdb
 C:\Users\fiora\Documents\LojaApi\obj\Debug\net10.0\LojaApi.genruntimeconfig.cache
 C:\Users\fiora\Documents\LojaApi\obj\Debug\net10.0\ref\LojaApi.dll
+C:\Users\fiora\Documents\LojaApi\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\Users\fiora\Documents\LojaApi\bin\Debug\net10.0\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\fiora\Documents\LojaApi\bin\Debug\net10.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\fiora\Documents\LojaApi\bin\Debug\net10.0\Microsoft.IdentityModel.Logging.dll
+C:\Users\fiora\Documents\LojaApi\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.dll
+C:\Users\fiora\Documents\LojaApi\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\fiora\Documents\LojaApi\bin\Debug\net10.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\fiora\Documents\LojaApi\bin\Debug\net10.0\System.IdentityModel.Tokens.Jwt.dll

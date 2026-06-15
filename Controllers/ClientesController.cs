@@ -1,97 +1,61 @@
-using LojaApi.Data;
-using LojaApi.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-
-namespace LojaApi.Controllers;
-
-[Route("api/[controller]")]
-[ApiController]
-public class ClientesController : ControllerBase
+using LojaApi.Data;
+using LojaApi.Models;
+namespace LojaApi.Controllers
 {
-    private readonly AppDbContext _context;
+    [ApiController]
+    [Route("api/[controller]")]
 
-    // Construtor que recebe o banco de dados via Injeção de Dependência
-    public ClientesController(AppDbContext context)
+    public class ClienteController : ControllerBase
     {
-        _context = context;
-    }
+        private readonly AppDbContext _context;
 
-    // GET: api/Clientes
-    [HttpGet]
-    public async Task<ActionResult<IEnumerable<Cliente>>> GetClientes()
-    {
-        return await _context.Clientes.ToListAsync();
-    }
-
-    // GET: api/Clientes/5
-    [HttpGet("{codigo}")]
-    public async Task<ActionResult<Cliente>> GetCliente(int codigo)
-    {
-        var cliente = await _context.Clientes.FindAsync(codigo);
-
-        if (cliente == null)
+        public ClienteController(AppDbContext context)
         {
-            return NotFound(); // Retorna erro 404 se não achar
+            _context = context;
         }
+        [HttpGet]
 
-        return cliente;
-    }
-
-    // POST: api/Clientes
-    [HttpPost]
-    public async Task<ActionResult<Cliente>> PostCliente(Cliente cliente)
-    {
-        _context.Clientes.Add(cliente);
-        await _context.SaveChangesAsync();
-
-        // Retorna status 201 (Created) e a URL para buscar o novo cliente
-        return CreatedAtAction(nameof(GetCliente), new { codigo = cliente.Codigo }, cliente);
-    }
-
-    // PUT: api/Clientes/5
-    [HttpPut("{codigo}")]
-    public async Task<IActionResult> PutCliente(int codigo, Cliente cliente)
-    {
-        if (codigo != cliente.Codigo)
+        public async Task<ActionResult<IEnumerable<Cliente>>> Get()
         {
-            return BadRequest(); // O código da URL não bate com o do corpo da requisição
+            return await _context.Clientes.ToListAsync();
         }
+        [HttpPost]
 
-        _context.Entry(cliente).State = EntityState.Modified;
-
-        try
+        public async Task<ActionResult> Post(Cliente cliente)
         {
+            _context.Clientes.Add(cliente);
             await _context.SaveChangesAsync();
+            return Ok(cliente);
         }
-        catch (DbUpdateConcurrencyException)
+        [HttpPut("{codigo}")]
+
+        public async Task<ActionResult> Put(int codigo, Cliente cliente)
         {
-            if (!_context.Clientes.Any(e => e.Codigo == codigo))
+            var clienteBanco = await _context.Clientes.FindAsync(codigo);
+            if (clienteBanco == null)
             {
                 return NotFound();
             }
-            else
-            {
-                throw;
-            }
+            clienteBanco.Nome = cliente.Nome;
+            clienteBanco.Email = cliente.Email;
+            clienteBanco.Telefone = cliente.Telefone;
+            await _context.SaveChangesAsync();
+            return Ok(clienteBanco);
         }
+        [HttpDelete("{codigo}")]
 
-        return NoContent(); // Status 204: Tudo certo, mas sem conteúdo para retornar
-    }
-
-    // DELETE: api/Clientes/5
-    [HttpDelete("{codigo}")]
-    public async Task<IActionResult> DeleteCliente(int codigo)
-    {
-        var cliente = await _context.Clientes.FindAsync(codigo);
-        if (cliente == null)
+        public async Task<ActionResult> Delete(int codigo)
         {
-            return NotFound();
+            var cliente = await _context.Clientes.FindAsync(codigo);
+            if (cliente == null)
+            {
+                return NotFound();
+            }
+            _context.Clientes.Remove(cliente);
+            await _context.SaveChangesAsync();
+            return Ok();
         }
-
-        _context.Clientes.Remove(cliente);
-        await _context.SaveChangesAsync();
-
-        return NoContent();
     }
 }
