@@ -46,6 +46,31 @@ namespace LojaApi.Migrations
                     b.ToTable("Clientes");
                 });
 
+            modelBuilder.Entity("LojaApi.Models.Fornecedor", b =>
+                {
+                    b.Property<int>("Codigo")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Codigo"));
+
+                    b.Property<string>("Cnpj")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Nome")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Telefone")
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Codigo");
+
+                    b.ToTable("Fornecedor");
+                });
+
             modelBuilder.Entity("LojaApi.Models.Produto", b =>
                 {
                     b.Property<int>("Id")
@@ -68,6 +93,31 @@ namespace LojaApi.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Produtos");
+                });
+
+            modelBuilder.Entity("LojaApi.Models.Vendedor", b =>
+                {
+                    b.Property<int>("Codigo")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Codigo"));
+
+                    b.Property<string>("Email")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Nome")
+                        .HasColumnType("longtext");
+
+                    b.Property<decimal>("Salario")
+                        .HasColumnType("decimal(65,30)");
+
+                    b.Property<string>("Telefone")
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Codigo");
+
+                    b.ToTable("Vendedor");
                 });
 #pragma warning restore 612, 618
         }

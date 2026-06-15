@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "a+bttGr+6Lc=",
+  "dgSpecHash": "30hVMzbqC7k=",
   "success": true,
-  "projectFilePath": "C:\\Users\\fiora\\LojaApi\\LojaApi.csproj",
+  "projectFilePath": "C:\\Users\\fiora\\Documents\\LojaApi\\LojaApi.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\fiora\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\fiora\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.8\\microsoft.aspnetcore.openapi.10.0.8.nupkg.sha512",
